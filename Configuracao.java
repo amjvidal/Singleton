@@ -4,7 +4,7 @@ import java.io.IOException;
 
 public class Configuracao {
 
-    private static Configuracao instancia;
+    private static volatile Configuracao instancia;
     private static final String CAMINHO_ARQUIVO = "config.txt";
 
     private String appId;
@@ -30,7 +30,11 @@ public class Configuracao {
 
     public static Configuracao getInstance() {
         if (instancia == null) {
-            instancia = new Configuracao();
+            synchronized (Configuracao.class) {
+                if (instancia == null) {
+                    instancia = new Configuracao();
+                }
+            }
         }
         return instancia;
     }
