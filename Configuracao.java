@@ -39,7 +39,10 @@ public class Configuracao {
         try (BufferedReader br = new BufferedReader(new FileReader(caminho))) {
             String linha;
             while ((linha = br.readLine()) != null) {
-                String[] partes = linha.split("=");
+                if (linha.trim().isEmpty()) {
+                    continue;
+                }
+                String[] partes = linha.split("=", 2);
                 if (partes.length == 2) {
                     atribuirCampo(partes[0].trim(), partes[1].trim());
                 }
